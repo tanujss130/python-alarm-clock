@@ -21,7 +21,7 @@ echo $?
 python3 alarm.py at 07:30
 ```
 
-Show immediate arming and the alert after two seconds. Point out the argument error and exit code 2. For the valid calendar alarm, show the date and offset in the confirmation, then press Ctrl+C and run `echo $?` to show 130.
+Show immediate arming and the alert after two seconds. Let it ring, then enter `2` to stop and continue. In a second run, enter `1` to show the five-minute snooze confirmation and use Ctrl+C to end the demo. Point out the argument error and exit code 2. For the valid calendar alarm, show the date and offset in the confirmation, then press Ctrl+C and run `echo $?` to show 130.
 
 ## 3. Walk through the code and validate
 
