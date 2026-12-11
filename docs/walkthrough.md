@@ -32,4 +32,20 @@ git log --stat --oneline
 
 Open `alarm.py` and trace `main` into `next_alarm` and `wait_until`. Show how the timestamp round trip distinguishes missing and repeated local times. Open `tests/test_scheduling.py` and show a fake-clock test alongside a time-zone test. Explain what the unit tests establish and what the real CLI demo adds.
 
+## 4. Reproduce the review fix live
+
+On macOS or Linux, use a temporary copy containing the original scheduler and the regression test added in the rollback fix:
+
+```sh
+git show e20c54c
+alarm_demo=$(mktemp -d)
+mkdir "$alarm_demo/tests"
+git show e20c54c^:alarm.py > "$alarm_demo/alarm.py"
+git show e20c54c:tests/test_scheduling.py > "$alarm_demo/tests/test_scheduling.py"
+printf '%s\n' "$alarm_demo/alarm.py"
+(cd "$alarm_demo" && python3 -m unittest discover -s tests -k test_rollback_can_repeat_a_minute_from_the_previous_date -v)
+```
+
+Explain the failure. The scheduler starts at today's local date, but a rollback can revisit yesterday. In the temporary copy, change the first assignment in `next_alarm` to subtract `timedelta(days=1)`. Rerun the same command to show it passing.
+
 When recording, describe the decisions and checks you actually made. This walkthrough can be used after the build to demonstrate the result and review the commit history.
