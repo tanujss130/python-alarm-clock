@@ -11,7 +11,8 @@ from time import time as wall_time
 
 def next_alarm(requested: time, now: float) -> float:
     """Return the earliest real occurrence of the requested local minute."""
-    day = datetime.fromtimestamp(now).date()
+    # A rollback across midnight can make yesterday's date occur again.
+    day = datetime.fromtimestamp(now).date() - timedelta(days=1)
     while True:
         local = datetime.combine(day, requested)
         candidates = []
